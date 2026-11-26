@@ -1,14 +1,15 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class VtuBranches {
 
     public static void main(String[] args) {
 
-        List<String> engineeringBranches=new ArrayList();
+        Set<String> engineeringBranches=new HashSet<>();
         engineeringBranches.add("computer science and design");
         engineeringBranches.add("computer science and engineering");
         engineeringBranches.add("Information Science");

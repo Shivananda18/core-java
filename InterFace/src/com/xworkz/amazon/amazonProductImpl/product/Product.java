@@ -61,7 +61,6 @@ public class Product {
         return specialFeature;
     }
     public String toString(){
-
         return "amazon Product : {Product= "+"productId= "+productId+"brandName= "+brandName+"model= "+model+"screenSize= "+screenSize+"colour"+colour+"hardDiskInGb= "+hardDiskInGb+"ram= "+ram+"specialFeature= "+specialFeature+'}';
     }
 }

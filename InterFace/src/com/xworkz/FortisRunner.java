@@ -4,10 +4,13 @@ import com.xworkz.hospital.Hospital;
 import com.xworkz.hospital.fortisHospitalImpl.Doctors;
 import com.xworkz.hospital.fortisHospitalImpl.FortisHospitalImpl;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class FortisRunner {
     public static void main(String[] args) {
+
 
         Scanner sc = new Scanner(System.in);
         System.out.println("enter Number doctors to be add");

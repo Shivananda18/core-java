@@ -1,6 +1,7 @@
 package com.xworkz.fileCRUDOperation;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.util.Scanner;
 
@@ -18,7 +19,7 @@ public class CreateFile {
             } else {
                 System.out.println("file already created : " + file.getName());
             }
-        } catch (Exception e) {
+        } catch (FileNotFoundException e) {
             System.out.println("error occurs");
             e.printStackTrace();
         }

@@ -14,7 +14,6 @@ public interface Hospital {
   String [] getSpecializationByDoctorName(String DoctorName);
   String getDoctorExperienceByDoctorDesignation(String doctorDesignation);
 
-
   boolean updateDoctorFessByDoctorName(int newFees, String doctorName);
   boolean updateDoctorExperienceByDoctorId(String newExperience,int doctorId);
   boolean updateDoctorDesignationByDoctorName(String newDesignation,String name);

@@ -1,4 +1,4 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
 import java.util.*;
 
@@ -6,7 +6,7 @@ public class CountryRunner {
 
     public static void main(String[] args) {
 
-        Set countries=new TreeSet();
+        List countries=new LinkedList();
         countries.add("India");
         countries.add("United States");
         countries.add("United Kingdom");

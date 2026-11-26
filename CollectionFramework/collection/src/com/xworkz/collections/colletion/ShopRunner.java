@@ -1,35 +1,35 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ShopRunner {
 
     public static void main(String[] args) {
 
-        List<String> orinShop=new ArrayList<>();
+        Set<String> orinShop=new HashSet<>();
         orinShop.add("zara");
         orinShop.add("H&m");
         orinShop.add("uniqlo");
         orinShop.add("marks and spencer");
         orinShop.add("westside");
         orinShop.add("shoppers stop");
-        orinShop.add(0,"shiva");
+        orinShop.add("shiva");
         System.out.println("orinShop : "+orinShop);
         System.out.println(orinShop.remove(1));
-        orinShop.addFirst("guru");
-        orinShop.addLast("kiran");
+      //  orinShop.addFirst("guru");
+        //orinShop.addLast("kiran");
         System.out.println(orinShop);
-        String d=orinShop.getFirst();
-        System.out.println("get first : "+d);
-        System.out.println("get Last : "+orinShop.getLast());
-        System.out.println("index of : "+orinShop.indexOf("shiva"));
-        System.out.println("last index of : "+orinShop.lastIndexOf("westside"));
+     //   String d=orinShop.getFirst();
+      //  System.out.println("get first : "+d);
+     //   System.out.println("get Last : "+orinShop.getLast());
+    //    System.out.println("index of : "+orinShop.indexOf("shiva"));
+      //  System.out.println("last index of : "+orinShop.lastIndexOf("westside"));
 
         System.out.println("orinShop : "+orinShop);
-        orinShop.reversed();
+   //     orinShop.reversed();
         System.out.println("reversed : "+orinShop);
 
 
@@ -44,7 +44,7 @@ List<String> newOrion=new ArrayList();
         System.out.println("newOrion : "+newOrion);
 
 
-        orinShop.addAll(0,newOrion);
+        orinShop.addAll(newOrion);
         System.out.println(orinShop);
 
 

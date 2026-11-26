@@ -1,4 +1,4 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
 import java.util.*;
 

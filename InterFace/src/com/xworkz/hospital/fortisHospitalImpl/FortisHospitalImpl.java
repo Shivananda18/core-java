@@ -3,6 +3,8 @@ package com.xworkz.hospital.fortisHospitalImpl;
 import com.xworkz.hospital.Hospital;
 import com.xworkz.hospital.hospitalException.*;
 
+import java.util.List;
+
 public class FortisHospitalImpl implements Hospital {
 
   private Doctors[] doctors;

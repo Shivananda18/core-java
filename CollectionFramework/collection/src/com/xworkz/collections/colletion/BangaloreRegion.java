@@ -1,19 +1,20 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedList;
 import java.util.List;
 
 public class BangaloreRegion {
 
     public static void main(String[] args) {
 
-        List<String> bangaloreRuralRegion=new ArrayList();
+        List<String> bangaloreRuralRegion=new LinkedList<>();
         bangaloreRuralRegion.add("Devanahalli");
         bangaloreRuralRegion.add("Doddaballapura");
         bangaloreRuralRegion.add("hoskote");
         System.out.println("bangaloreRuralRegion : "+bangaloreRuralRegion);
-        System.out.println(bangaloreRuralRegion.get(0));
+        System.out.println(bangaloreRuralRegion.get(1));
         bangaloreRuralRegion.add(0,"Davanagere");
         System.out.println(bangaloreRuralRegion);
 

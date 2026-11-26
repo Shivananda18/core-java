@@ -1,14 +1,12 @@
-package com.xworkz.collections;
+package com.xworkz.collections.colletion;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 public class BangaloreCitiesRunner {
 
     public static void main(String[] args) {
 
-        List bangaloreAreas=new ArrayList();
+        List<String> bangaloreAreas=new ArrayList<>();
 
         bangaloreAreas.add("Rajaji NAgar");
         bangaloreAreas.add("malleshwaram");
@@ -36,7 +34,10 @@ public class BangaloreCitiesRunner {
         bangaloreAreas.add("Mysore road");
         bangaloreAreas.add("Banashankari");
         bangaloreAreas.add("Nagarbhavi");
-
+        System.out.println(bangaloreAreas);
+        Collections.sort(bangaloreAreas);
+        System.out.println(bangaloreAreas);
+        /*
         Collection bangaloreRegion=new ArrayList();
         System.out.println(bangaloreAreas.containsAll(bangaloreRegion));
 
@@ -65,6 +66,6 @@ public class BangaloreCitiesRunner {
         System.out.println("bangaloreAreas : "+bangaloreAreas);
         System.out.println("bangaloreRegion : "+bangaloreRegion);
 
-
+*/
     }
 }
