@@ -1,8 +1,6 @@
-package moviedto;
+package dto;
 
 import lombok.*;
-
-import javax.management.ConstructorParameters;
 
 @Getter
 @Setter
