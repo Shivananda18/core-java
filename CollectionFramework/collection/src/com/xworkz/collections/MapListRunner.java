@@ -11,42 +11,48 @@ public class MapListRunner {
     public static void main(String[] args) {
 
 
-        Map<String ,Integer> stringIntegerMap=new HashMap<>();
-        stringIntegerMap.put("cloth",1);
-        stringIntegerMap.put("watch",2);
-        stringIntegerMap.put("shoes",3);
-        stringIntegerMap.put("mobile",4);
-        stringIntegerMap.put("laptop",5);
-        stringIntegerMap.put("headPhone",6);
-        stringIntegerMap.put("charger",7);
-        stringIntegerMap.put("notebook",8);
-        stringIntegerMap.put("pen",9);
-        stringIntegerMap.put("pencil",10);
-        stringIntegerMap.put("calculator",11);
-        stringIntegerMap.put("stapler",12);
-        stringIntegerMap.put("t-shirt",13);
-        stringIntegerMap.put("jeans",14);
-        stringIntegerMap.put("sneaker",15);
-        stringIntegerMap.put("backpack",16);
-        stringIntegerMap.put("water bottle",17);
-        stringIntegerMap.put("blanket",18);
-        stringIntegerMap.put("pillow",19);
-        stringIntegerMap.put("trash bag",20);
-        stringIntegerMap.put("shampoo",21);
-        stringIntegerMap.put("toothPaste",22);
-        stringIntegerMap.put("soap",23);
-        stringIntegerMap.put("hand wash",24);
-        stringIntegerMap.put("Sunscreen",25);
-        stringIntegerMap.put("facial cleaner",26);
-        stringIntegerMap.put("lip balm",27);
-        stringIntegerMap.put("razor",28);
-
-        System.out.println(stringIntegerMap);
+        Map<String ,Integer> map1=new HashMap<>();
+        map1.put("cloth",1);
+        map1.put("watch",2);
+        map1.put("shoes",3);
+        map1.put("mobile",4);
+        map1.put("laptop",5);
+        map1.put("headPhone",6);
+        map1.put("charger",7);
+        map1.put("notebook",8);
+        map1.put("pen",9);
+        map1.put("pencil",10);
+        map1.put("calculator",11);
+        map1.put("stapler",12);
+        map1.put("t-shirt",13);
+        map1.put("jeans",14);
 
 
-        System.out.println(stringIntegerMap.get("shampoo"));
-        System.out.println(stringIntegerMap.get("laptop"));
-        System.out.println(stringIntegerMap.get("jeans"));
+        Map<String, Integer> map2=new HashMap<>();
+        map2.put("sneaker",15);
+        map2.put("backpack",16);
+        map2.put("water bottle",17);
+        map2.put("blanket",18);
+        map2.put("pillow",19);
+        map2.put("trash bag",20);
+        map2.put("shampoo",21);
+        map2.put("toothPaste",22);
+        map2.put("soap",23);
+        map2.put("hand wash",24);
+        map2.put("Sunscreen",25);
+        map2.put("facial cleaner",26);
+        map2.put("lip balm",27);
+        map2.put("razor",28);
+
+         map1.putAll(map1);
+        System.out.println("map1 : "+map1);
+        System.out.println("map2 : "+map2);
+
+
+/*
+        System.out.println(map1.get("shampoo"));
+        System.out.println(map1.get("laptop"));
+        System.out.println(m.get("jeans"));
         int i=stringIntegerMap.get("facial cleaner");
         System.out.println(i);
         System.out.println(stringIntegerMap.get("lip balm"));
@@ -97,6 +103,8 @@ public class MapListRunner {
         map.put(19,"ball");
         map.put(20,"rocket");
 
+
+        /*
         String  string=map.get(1);
         System.out.println(string);
         System.out.println(map.get(2));
@@ -252,16 +260,17 @@ public class MapListRunner {
         productDtoList.add(65);
         productDtoList.add(45);
 
-        Iterator itr=productDtoList.iterator();
+        Iterator itr1=productDtoList.iterator();
 
       //productDtoList.add(100); //we can't added because one thread is processing
-        while (itr.hasNext()){
+        while (itr1.hasNext()){
           //  productDtoList.add(100); //we can't added here because already one thread is retrying data .
-           Object m= itr.next();
+           Object m= itr1.next();
         }
        boolean f= productDtoList.add(1000);
         System.out.println(f);
         System.out.println(productDtoList);
+        */
 
     }
 }

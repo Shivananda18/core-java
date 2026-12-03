@@ -15,6 +15,7 @@ public class ProductRunner {
         productDtoList.add(new ProductDto(3, "iPhone 15", "22/11/2026", "Apple", 65000, 20, 1, 3));
         productDtoList.add(new ProductDto(1, "iPhone 16", "21/12/2023", "Apple", 75000, 4, 2, 2));
 
+
         //1. Print all product info
         for (ProductDto productDto : productDtoList) {
             System.out.println("all products : " + productDto);

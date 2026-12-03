@@ -1,8 +1,6 @@
 package com.xworkz.collections.colletion;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class ShopRunner {
@@ -34,7 +32,7 @@ public class ShopRunner {
 
 
 
-List<String> newOrion=new ArrayList();
+Set<String> newOrion=new HashSet<>();
         newOrion.add("pantaloons");
         newOrion.add("Newme");
         newOrion.add("Mango");

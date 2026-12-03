@@ -2,7 +2,14 @@ package com.xworkz.netflix.dao;
 
 import com.xworkz.netflix.dto.MovieDto;
 
-public interface UserDao {
+import java.util.List;
 
-    void  addUser(MovieDto movieDto);
+public interface MovieDao {
+
+    boolean  addMovie(MovieDto movieDto);
+
+    List<MovieDto> getMovie();
+
+
+    void deleteMovieInfo();
 }

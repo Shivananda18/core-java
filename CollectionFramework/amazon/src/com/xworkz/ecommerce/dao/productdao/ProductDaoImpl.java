@@ -16,13 +16,12 @@ public class ProductDaoImpl implements ProductDao {
     @Override
     public boolean addProduct(ProductDto productDto) {
         boolean isadded = false;
-        /*
 
-        try{
 
+        try(Connection connection=getConnection(); Statement statement=getConnection().createStatement()) {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Statement statement=getConnection().createStatement();
-            String createTable="create table amazon_table("+"id int primary key auto_increment," +
+          // Statement statement = getConnection().createStatement();
+            String createTable = "create table if not exists amazon_table(" + "id int primary key auto_increment," +
                     "product_id int," +
                     "product_name varchar(20)," +
                     "product_price double," +
@@ -31,13 +30,11 @@ public class ProductDaoImpl implements ProductDao {
                     "product_rating float," +
                     "product_in_stock boolean)";
             statement.execute(createTable);
-            */
-    try{
             Statement statement1 =getConnection().createStatement();
             String sql="insert into amazon_table(product_id,product_name,product_price,product_quantity,product_warranty_days,product_rating,product_in_stock) values("+productDto.getProductId()+",+'"+productDto.getProductName()+"',"+productDto.getProductPrice()+","+productDto.getStockQuantity()+",+'"+productDto.getWarrantyDays()+"',"+productDto.getRating()+","+productDto.isInStock()+")";
             statement1.execute(sql);
             getConnection().close();
-        }catch (SQLException e) {
+        }catch (SQLException | ClassNotFoundException e) {
             e.printStackTrace();
             throw new RuntimeException();
         }
@@ -48,10 +45,10 @@ return isadded;
 
     @Override
     public boolean addCloth(ClothDto clothDto) {
-        /*
+
         try{
             Statement statement=getConnection().createStatement();
-            String createTable="create table cloth_info(" +"id int primary key auto_increment," +
+            String createTable="create table if not exists cloth_info(" +"id int primary key auto_increment," +
                     "cloth_asin varchar(20),"+
                     "cloth_brand varchar(25),"+
                     "cloth_category varchar(25),"+
@@ -72,27 +69,23 @@ return isadded;
                 System.out.println("table not created");
             }
             getConnection().close();
-            return false;
         }catch (SQLException e){
             e.printStackTrace();
             throw new RuntimeException();
         }
-    }
-
-         */
         return true;
     }
     @Override
     public void addWatch(WatchDto watchDto) {
-        /*
+
         String url="jdbc:mysql://localhost:3306/amazon_db";
         String userName="root";
         String password="Shivu@2003";
         try{
-            Class.forName("com.sql.cj.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             Connection connection=DriverManager.getConnection(url,userName,password);
             java.sql.Statement statement =connection.createStatement();
-            String creatTable="create table watch_info(" +
+            String creatTable="create table if not exists watch_info(" +
                     "id int primary key auto-increment," +
                     "watch_brand varchar(20)," +
                     "watch_colour varchar(10)," +
@@ -116,11 +109,8 @@ return isadded;
             throw new RuntimeException(e);
         }
     }
-    */
-
-    }
     public void addMobile(MobileDto mobileDto){
-        /*
+
         String url="jdbc:mysql://localhost:3306/amazon_db";
         String userName="root";
         String password="Shivu@2003";
@@ -128,7 +118,7 @@ return isadded;
             Class.forName("com.sql.cj.jdbc.Driver");
             Connection connection=DriverManager.getConnection(url,userName,password);
             Statement statement =connection.createStatement();
-            String createTable="create table mobile_info(" +
+            String createTable="create table if no exists mobile_info(" +
                     "id int primary key auto_increment," +
                     "mobile_brand varchar(20)," +
                     "color varchar(10)," +
@@ -153,23 +143,23 @@ return isadded;
             throw new RuntimeException(e);
         }
     }
-    */
 
-    }
+
+
 
     @Override
     public List<ProductDto> getProductData() {
         List<ProductDto> productDtos=new ArrayList<ProductDto>();
-
+Statement statement=null;
         try{
-       java.sql.Statement statement =getConnection().createStatement();
+        statement =getConnection().createStatement();
       String selectQuery="select * from amazon_table";
       ResultSet row =statement.executeQuery(selectQuery);
 
 while(row.next()) {
 
     ProductDto productDto=new ProductDto();
-
+row.getInt(1);
    productDto.setProductId(row.getInt(2));
     productDto.setProductName(row.getString(3));
     productDto.setProductPrice(row.getDouble(4));
@@ -186,6 +176,16 @@ while(row.next()) {
         }catch (SQLException e){
             e.printStackTrace();
         throw new RuntimeException();
+        }
+        finally {
+            try {
+                getConnection().close();
+                statement.close();
+
+            }catch ( SQLException e){
+               throw  new RuntimeException();
+            }
+
         }
         return productDtos;
     }

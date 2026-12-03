@@ -13,10 +13,10 @@ import lombok.ToString;
 public class MovieDto {
 
 
-    private  int id;
+    private  int user_id;
     private String userName;
     private  String email;
-    private long password;
+    private String password;
     private String movieName;
     private double ratings;
     private  int releaseYear;

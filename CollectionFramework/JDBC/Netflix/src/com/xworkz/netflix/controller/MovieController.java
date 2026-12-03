@@ -1,14 +1,26 @@
 package com.xworkz.netflix.controller;
 
 import com.xworkz.netflix.dto.MovieDto;
-import com.xworkz.netflix.service.UserService;
-import com.xworkz.netflix.service.UserServiceImpl;
+import com.xworkz.netflix.service.MovieService;
+import com.xworkz.netflix.service.MovieServiceImpl;
 
-public class UserController {
+import java.util.List;
 
-    UserService userService=new UserServiceImpl();
-    public void addUser(MovieDto movieDto){
-userService.addUser(movieDto);
+public class MovieController {
 
+    MovieService movieService =new MovieServiceImpl();
+    public boolean addMovie(MovieDto movieDto){
+
+        return movieService.addMovie(movieDto);
+
+
+    }
+
+    public List<MovieDto> getMovie(){
+
+        return movieService.getMovie();
+    }
+    public void deleteMovieInfo(){
+        movieService.deleteMovieInfo();
     }
 }

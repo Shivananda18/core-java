@@ -2,7 +2,12 @@ package com.xworkz.netflix.service;
 
 import com.xworkz.netflix.dto.MovieDto;
 
-public interface UserService {
+import java.util.List;
 
-    void addUser(MovieDto movieDto);
+public interface MovieService {
+
+    boolean addMovie(MovieDto movieDto);
+
+    List<MovieDto> getMovie();
+    void deleteMovieInfo();
 }

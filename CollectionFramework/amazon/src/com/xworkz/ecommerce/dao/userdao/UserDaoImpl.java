@@ -18,10 +18,10 @@ public class UserDaoImpl implements UserDao{
 
 
            // Connection connection= DriverManager.getConnection(url,userName,password);
-/*
+
             java.sql.Statement statement =getConnection().createStatement();
 
-            String createTable="create table user_info(" +
+            String createTable="create table if not exists user_info(" +
                     "id int primary key auto_increment," +
                     "user_id varchar(20)," +
                     "user_name varchar(20)," +
@@ -35,7 +35,7 @@ public class UserDaoImpl implements UserDao{
 
             statement.execute(createTable);
 
-*/
+
         //    java.sql.Statement statement1 =connection.createStatement();
             Statement statement1=getConnection().createStatement();
             String insertValue="insert into user_info(user_id,user_name,user_email,user_mobile_number,user_password,is_prime_number,address,user_role) values('"+userDto.getUserId()+"','"+userDto.getUserName()+"','"+userDto.getUserEmail()+"',"+userDto.getUserMobileNumber()+",'"+userDto.getPassword()+"',"+userDto.isPrimeNumber()+",'"+userDto.getAddress()+"','"+userDto.getRole()+"')";
@@ -81,7 +81,7 @@ return userDtos;
         try {
             Statement statement = getConnection().createStatement();
 
-      String delete="delete from  user_info where id=5";
+      String delete="delete from  user_info where id=1";
 
             statement.execute(delete);
             statement.close();
