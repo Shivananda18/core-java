@@ -1,4 +1,7 @@
 package com.xworkz.collections.functionalinterface;
 
-public interface pulmber {
+@FunctionalInterface
+public interface Plumber {
+
+    String savePlumber(int id,String plumberName,String experience,int age);
 }

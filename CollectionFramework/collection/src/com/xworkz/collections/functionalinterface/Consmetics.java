@@ -1,4 +1,6 @@
 package com.xworkz.collections.functionalinterface;
+@FunctionalInterface
+public interface Consmetics {
 
-public interface Consmetic {
+    boolean isMakeUpDone(String brandName,boolean isAvailable);
 }

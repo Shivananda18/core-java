@@ -1,4 +1,6 @@
 package com.xworkz.collections.functionalinterface;
 
-public class SubStraction {
+public interface Subtraction {
+
+    int sub(int val1,int val2);
 }

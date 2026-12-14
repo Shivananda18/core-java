@@ -1,4 +1,7 @@
 package com.xworkz.collections.functionalinterface;
 
-public interface Musuem {
+@FunctionalInterface
+public interface Museum {
+
+    String museumInfo(String Name,String location,double price,String StartingTime);
 }
