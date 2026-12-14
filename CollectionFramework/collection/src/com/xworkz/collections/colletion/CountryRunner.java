@@ -1,12 +1,14 @@
 package com.xworkz.collections.colletion;
 
 import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class CountryRunner {
 
     public static void main(String[] args) {
 
-        List countries=new LinkedList();
+        List<String> countries=new LinkedList();
         countries.add("India");
         countries.add("United States");
         countries.add("United Kingdom");
@@ -58,8 +60,27 @@ public class CountryRunner {
         countries.add("Kenya");
         countries.add("Ethiopia");
 
+     List list =countries.stream().filter((country)-> country.startsWith("I") ).collect(Collectors.toList());
 
-       System.out.println(countries);
-        System.out.println(countries.remove("Ethiopia"));
+        System.out.println(list);
+
+        long count=countries.stream().count();
+
+        System.out.println("count countries : "+count);
+
+        countries.stream().forEach(System.out::println);
+
+
+        List<String> list1=countries.stream().filter((country)->country.endsWith("a")).collect(Collectors.toList());
+        System.out.println("ending with a : "+list1);
+
+
+  java.lang.Object limit =Arrays.stream(countries.stream().limit(5).toArray()).collect(Collectors.toList());
+        System.out.println(limit);
+
+        Optional first=countries.stream().findAny();
+        System.out.println("findFirst : "+first);
+
+
     }
 }
