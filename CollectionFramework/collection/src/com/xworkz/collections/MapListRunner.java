@@ -271,6 +271,5 @@ public class MapListRunner {
         System.out.println(f);
         System.out.println(productDtoList);
         */
-
     }
 }
