@@ -1,6 +1,10 @@
 package com.xworkz.collections.colletion;
 
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import static java.util.stream.Collectors.toList;
 
 public class BangaloreCitiesRunner {
 
@@ -34,9 +38,16 @@ public class BangaloreCitiesRunner {
         bangaloreAreas.add("Mysore road");
         bangaloreAreas.add("Banashankari");
         bangaloreAreas.add("Nagarbhavi");
-        System.out.println(bangaloreAreas);
+       /* System.out.println(bangaloreAreas);
         Collections.sort(bangaloreAreas);
-        System.out.println(bangaloreAreas);
+        System.out.println(bangaloreAreas);*/
+
+
+         bangaloreAreas.stream().sorted().collect(toList()).forEach(System.out::println);
+
+List<String> stringStream=bangaloreAreas.stream().filter(name->name.startsWith("m")).collect(Collectors.toList());
+
+        System.out.println("stringStream : "+stringStream);
         /*
         Collection bangaloreRegion=new ArrayList();
         System.out.println(bangaloreAreas.containsAll(bangaloreRegion));
