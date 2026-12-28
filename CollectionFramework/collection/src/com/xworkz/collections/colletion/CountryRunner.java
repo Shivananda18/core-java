@@ -8,7 +8,7 @@ public class CountryRunner {
 
     public static void main(String[] args) {
 
-        List<String> countries=new LinkedList();
+        List<String> countries=new ArrayList<>();
         countries.add("India");
         countries.add("United States");
         countries.add("United Kingdom");
