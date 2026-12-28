@@ -3,6 +3,9 @@ package com.xworkz.collections.ecommerce.dto;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.function.BinaryOperator;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ProductRunner {
 
@@ -15,6 +18,31 @@ public class ProductRunner {
         productDtoList.add(new ProductDto(3, "iPhone 15", "22/11/2026", "Apple", 65000, 20, 1, 3));
         productDtoList.add(new ProductDto(1, "iPhone 16", "21/12/2023", "Apple", 75000, 4, 2, 2));
 
+         List<String> productNames=productDtoList.stream().map(productName->productName.getName()).toList();
+        System.out.println("productNames : "+productNames);
+
+       int size= productDtoList.stream().map(productId->productId.getId()).collect(Collectors.toList()).size();
+        System.out.println("size : "+size);
+
+       Set<String> manufactureDates=productDtoList.stream().map(manufactureDate->manufactureDate.getManufacturer()).collect(Collectors.toSet());
+        System.out.println("manufactureDates : "+manufactureDates);
+
+        List<String> manufacturers=productDtoList.stream().map(manufacturer->manufacturer.getManufacturer()).collect(Collectors.toList());
+        System.out.println("manufacturers : "+manufacturers);
+
+        List<Double> getCostPerItem=productDtoList.stream().map( costPerItem->costPerItem.getCostPerItem()).collect(Collectors.toList());
+        System.out.println("CostPerItems :"+getCostPerItem);
+
+        List<Integer> discounts=productDtoList.stream().map(discount->discount.getDiscount()).unordered().collect(Collectors.toList());
+        System.out.println("discounts : "+discounts);
+
+        List<Integer> listOfQuantities=productDtoList.stream().map(quantity->quantity.getQuantity()).distinct().collect(Collectors.toList());
+        System.out.println("listOfQuantities : "+listOfQuantities);
+
+
+      List<Integer> listOfWarranty= productDtoList.stream().map(warranty->warranty.getQuantity()).collect(Collectors.toList());
+        System.out.println("listOfWarranty : "+listOfWarranty);
+/*
 
         //1. Print all product info
         for (ProductDto productDto : productDtoList) {
@@ -48,6 +76,7 @@ public class ProductRunner {
             }
 
 
+*/
 /*
 //9. get the product with lastest manufacturedDate
 ProductDto latest=productDtoList.get(0) ;
@@ -58,7 +87,8 @@ for(ProductDto productDto1:productDtoList){
     if (localDate.isAfter(localDate1)) {
         latest = productDto1;
     }
-}*/
+}*//*
+
         }
         //8. get the product with min discount
         int minDiscount=0;
@@ -77,6 +107,7 @@ for(ProductDto productDto1:productDtoList){
                 maxValue=productDto1.getCostPerItem();
             }
         }System.out.println("costPerItem :"+maxValue);
+*/
 
     }
 }
