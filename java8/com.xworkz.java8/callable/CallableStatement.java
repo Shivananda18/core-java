@@ -20,7 +20,7 @@ public class CallableStatement {
             while (resultSet.next()) {
 
                 System.out.println("ID: " +resultSet.getInt("id"));
-                System.out.println("Name: " +resultSet.getString("emp_name"));
+                System.out.println("Nam+e: " +resultSet.getString("emp_name"));
                 System.out.println("Salary: " +resultSet.getDouble("salary"));
             }
             resultSet.close();
